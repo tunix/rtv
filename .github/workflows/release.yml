@@ -45,7 +45,7 @@ jobs:
       # commits as a new version PR. With it, the tag ref exists at
       # release-PR merge time, discovery finds it, and re-runs while the
       # draft waits for artifacts are a no-op.
-      - uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5.0.0
+      - uses: googleapis/release-please-action@668c1de704f17c706ec89857d41bc761a4835d9a # v5.0.2
         id: release
 
   artifacts:
@@ -99,7 +99,7 @@ jobs:
       # release-please-config.json at the repo root): uploads must happen before
       # publication because immutable releases reject late asset uploads.
       - name: Upload release artifacts
-        uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
+        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
         env:
           TAG: ${{ inputs.tag || needs.release-please.outputs.tag_name }}
         with:
@@ -162,7 +162,7 @@ jobs:
       # the tarballs before publish flips the draft (immutable releases reject
       # late asset uploads).
       - name: Attach bundle to the draft release
-        uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
+        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
         env:
           # Dispatch runs skip release-please; inputs.tag must win there.
           TAG: ${{ inputs.tag || needs.release-please.outputs.tag_name }}
