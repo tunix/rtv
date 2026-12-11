@@ -45,7 +45,7 @@ jobs:
       # commits as a new version PR. With it, the tag ref exists at
       # release-PR merge time, discovery finds it, and re-runs while the
       # draft waits for artifacts are a no-op.
-      - uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5.0.0
+      - uses: googleapis/release-please-action@668c1de704f17c706ec89857d41bc761a4835d9a # v5.0.2
         id: release
 
   artifacts:
