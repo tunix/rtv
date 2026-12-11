@@ -26,7 +26,7 @@ jobs:
     name: Build, test, lint
     needs: coverage
     runs-on: ubuntu-latest
-    container: fedora:latest
+    container: fedora:latest@sha256:a7d72ba2745b100a3351087472e5ee7b2450af7cf331e7673007e3817612839c
     # Baseline ~9 min; a hung job must not run to the 6-hour default.
     timeout-minutes: 30
     steps:
@@ -126,7 +126,7 @@ jobs:
     outputs:
       pct: ${{ steps.cov.outputs.pct }}
     runs-on: ubuntu-latest
-    container: fedora:latest
+    container: fedora:latest@sha256:a7d72ba2745b100a3351087472e5ee7b2450af7cf331e7673007e3817612839c
     # Baseline ~3 min (valhalla parity); a hung job must not run to the
     # 6-hour default.
     timeout-minutes: 15

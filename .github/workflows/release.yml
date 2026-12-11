@@ -64,7 +64,7 @@ jobs:
           - arch: aarch64
             runner: ubuntu-24.04-arm
     runs-on: ${{ matrix.runner }}
-    container: fedora:latest
+    container: fedora:latest@sha256:a7d72ba2745b100a3351087472e5ee7b2450af7cf331e7673007e3817612839c
     # Baseline ~6 min (dnf + cargo build --release).
     timeout-minutes: 20
     env:
@@ -129,7 +129,7 @@ jobs:
     # native variant; --privileged is required for flatpak's sandboxing
     # during builds.
     container:
-      image: ghcr.io/flathub-infra/flatpak-github-actions:gnome-49
+      image: ghcr.io/flathub-infra/flatpak-github-actions:gnome-49@sha256:dd9b1d8832c4e45a4d86625f3619b60336f2b0dfad5e76379f6ecc8adc5fc5e0
       options: --privileged
     # Baseline ~7 min; flatpak-builder does a full sandboxed toolchain build.
     timeout-minutes: 25
