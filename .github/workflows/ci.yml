@@ -2,12 +2,16 @@ name: CI
 
 on:
   pull_request:
+    # PRs that only touch .github (Renovate bumps, workflow/config tweaks)
+    # don't need a full Rust CI pass. Mixed PRs still run CI, and ci.yml
+    # itself is validated on main via the push paths below.
+    paths-ignore:
+      - ".github/**"
   push:
     branches:
       - main
     # Only app-relevant changes need a full CI pass on main. Docs-only
-    # commits (README, AGENTS.md, screenshots, license) skip it; pull
-    # requests always run CI regardless of paths.
+    # commits (README, AGENTS.md, screenshots, license) skip it.
     paths:
       - "src/**"
       - "resources/**"
