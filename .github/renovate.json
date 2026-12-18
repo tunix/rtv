@@ -26,6 +26,11 @@
       "automergeStrategy": "squash"
     },
     {
+      "description": "Skip CI for Renovate branches touching .github — GitHub skips push/pull_request workflow runs when the commit message contains [skip ci]",
+      "matchFileNames": [".github/**"],
+      "commitBody": "[skip ci]"
+    },
+    {
       "description": "Require human review for GitHub Actions updates — automerged action SHA bumps would run unreviewed code in privileged workflows (packages:write, id-token:write, secrets:inherit). Last matching rule wins, so keep this rule last.",
       "matchManagers": ["github-actions"],
       "automerge": false
