@@ -129,7 +129,7 @@ jobs:
     # native variant; --privileged is required for flatpak's sandboxing
     # during builds.
     container:
-      image: ghcr.io/flathub-infra/flatpak-github-actions:gnome-49@sha256:dd9b1d8832c4e45a4d86625f3619b60336f2b0dfad5e76379f6ecc8adc5fc5e0
+      image: ghcr.io/flathub-infra/flatpak-github-actions:gnome-49@sha256:87cee561173231c430b92d4304a37fca4cb348543e5c975cd717062e69e953c5
       options: --privileged
     # Baseline ~7 min; flatpak-builder does a full sandboxed toolchain build.
     timeout-minutes: 25
