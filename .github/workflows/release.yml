@@ -99,7 +99,7 @@ jobs:
       # release-please-config.json at the repo root): uploads must happen before
       # publication because immutable releases reject late asset uploads.
       - name: Upload release artifacts
-        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
+        uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3.0.6
         env:
           TAG: ${{ inputs.tag || needs.release-please.outputs.tag_name }}
         with:
@@ -162,7 +162,7 @@ jobs:
       # the tarballs before publish flips the draft (immutable releases reject
       # late asset uploads).
       - name: Attach bundle to the draft release
-        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
+        uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3.0.6
         env:
           # Dispatch runs skip release-please; inputs.tag must win there.
           TAG: ${{ inputs.tag || needs.release-please.outputs.tag_name }}
